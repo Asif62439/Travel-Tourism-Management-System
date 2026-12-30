@@ -10,7 +10,7 @@
 
     <header class="top" id="home">
         <div class="wrap bar">
-            <a class="brand" href="index.php#home">◈ Shoreline</a>
+            <a class="brand" href="index.php#home">◈ TravelGo</a>
 
             <nav class="nav" aria-label="Main navigation">
                 <a href="index.php#home">Home</a>
