@@ -294,3 +294,54 @@ nav, #hotel-list > article, table, #booking {
 }
 
 
+
+/* ===== Theme and added features ===== */
+#themeToggle { padding: 4px 12px; background: #d97706; font-size: 0.85rem; }
+#searchForm { display: flex; gap: 8px; max-width: 600px; margin: 0 auto; }
+#searchForm input { margin: 0; }
+.details { display: inline-block; margin-top: 12px; }
+.viewed a { margin: 0 6px; }
+.remember { width: auto !important; }
+.panel { max-width: 700px; margin: 30px auto; padding: 24px; border-radius: 12px; }
+.panel img { width: 100%; height: 320px; object-fit: cover; }
+.panel .success { border: 2px solid; border-radius: 8px; padding: 0 14px; margin-bottom: 16px; }
+
+body.light { background: #f1f5f9; }
+body.light h2, body.light caption { color: #0f172a; }
+body.light #searchStatus, body.light .viewed { color: #1e293b; }
+body.light .panel { background: #ffffff; }
+
+body.dark { color: #e2e8f0; }
+body.dark #hotel-list > article, body.dark #booking, body.dark .panel,
+body.dark table { background: #13233a; border-color: #334155; color: #e2e8f0; }
+body.dark h3, body.dark label, body.dark article p { color: #f1f5f9; }
+body.dark tbody tr:nth-child(even) { background: #1b3150; }
+body.dark tbody tr:hover { background: #1c417d; }
+body.dark th, body.dark td { border-color: #334155; }
+body.dark a { color: #7dd3fc; }
+body.dark nav a { color: #f8fafc; }
+body.dark form input, body.dark form select, body.dark form textarea {
+  background: #0b1728; color: #f1f5f9; border-color: #475569; color-scheme: dark; }
+body.dark .panel .success { background: #0f2e22; }
+
+@media (max-width: 800px) {
+  nav { overflow-x: auto; white-space: nowrap; }
+}
+
+.site-footer { margin-top: 50px; padding: 36px 20px 16px; background: #0f172a;
+  color: #cbd5e1; border-top: 3px solid #d97706; font-size: 0.85rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px; max-width: 1000px; margin: 0 auto; }
+.site-footer h4 { margin: 0 0 10px; color: #fbbf24; font-size: 1rem; }
+.site-footer p { margin: 4px 0; }
+body .site-footer a { display: block; margin: 4px 0; color: #cbd5e1; text-decoration: none; }
+body .site-footer a:hover { color: #fbbf24; }
+.site-footer .footer-bottom { max-width: 1000px; margin: 28px auto 0; padding-top: 14px;
+  border-top: 1px solid #334155; text-align: center; }
+
+.panel.wide { max-width: 1000px; overflow-x: auto; }
+.panel table th { background: #0f172a; }
+.panel button { background: #0284c7; }
+
+/* Dark theme: script.js gives invalid fields a light pink background, so use dark text */
+body.dark form [style*="background-color"] { color: #7f1d1d; color-scheme: light; }
