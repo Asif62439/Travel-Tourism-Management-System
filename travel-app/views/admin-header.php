@@ -10,7 +10,7 @@
 <body>
 <header class="top">
     <div class="wrap bar">
-        <a class="brand" href="admin.php">◈ Shoreline Admin</a>
+        <a class="brand" href="admin.php">◈ TravelGo Admin</a>
         <nav class="nav">
             <a href="index.php">Tour website</a>
             <?php if (isTourAdmin()): ?>
