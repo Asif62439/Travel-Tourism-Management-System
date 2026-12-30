@@ -2,7 +2,7 @@
         <div class="wrap">
             <div class="foot-grid">
                 <section>
-                    <a class="brand" href="<?= $showForm ? "index.php#home" : "#home" ?>">◈ Shoreline</a>
+                    <a class="brand" href="<?= $showForm ? "index.php#home" : "#home" ?>">◈ TravelGo</a>
                     <p>Tour packages in Bangladesh and abroad.</p>
                 </section>
 
