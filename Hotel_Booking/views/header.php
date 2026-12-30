@@ -14,6 +14,7 @@
 </head>
 <body class="<?= $theme ?>">
   <nav>
+    <a href="../Homepage/index.php">Home</a>
     <a href="index.php#hotel-list">Hotels</a>
     <a href="index.php#rooms">Rooms</a>
     <a href="index.php#booking">Book Now</a>
