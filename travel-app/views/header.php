@@ -13,7 +13,7 @@
             <a class="brand" href="index.php#home">◈ TravelGo</a>
 
             <nav class="nav" aria-label="Main navigation">
-                <a href="index.php#home">Home</a>
+                <a href="../Homepage/index.php">Home</a>
                 <a href="index.php#packages">Packages</a>
                 <a href="index.php#my-bookings">My Bookings</a>
                 <a href="index.php?action=verify">Verify Booking</a>
