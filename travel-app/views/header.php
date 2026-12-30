@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shoreline — Tour Packages</title>
+    <title>TravelGo — Tour Packages</title>
     <link rel="stylesheet" href="assets/tourstyle.css?v=12">
 </head>
 <body>
