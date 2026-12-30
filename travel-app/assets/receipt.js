@@ -149,7 +149,7 @@ async function downloadBookingPdf() {
     const data = JSON.parse(document.getElementById("receipt-data").textContent);
     const canvas = receiptCanvas(data);
     const pdf = await canvasToPdf(canvas);
-    savePdf(pdf, "shoreline-booking-" + data.id + ".pdf");
+    savePdf(pdf, "TravelGo-booking-" + data.id + ".pdf");
 }
 
 downloadBookingPdf().catch(function (error) {
