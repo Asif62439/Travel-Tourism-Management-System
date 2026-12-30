@@ -17,7 +17,7 @@
                 <section>
                     <h2>Contact</h2>
                     <p>Dhaka, Bangladesh</p>
-                    <a href="mailto:hello@shoreline.example">hello@shoreline.example</a>
+                    <a href="mailto:hello@TravelGo.example">hello@TravelGo.example</a>
                 </section>
             </div>
 
