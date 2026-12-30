@@ -53,7 +53,7 @@ function receiptCanvas(data) {
         ctx.fillText(text, left, y, maxWidth);
     }
 
-    write("SHORELINE TOURS", 112, 39, true);
+    write("TravelGo TOURS", 112, 39, true);
     write("Booking confirmation", 195, 56, true);
 
     function line(y) {
