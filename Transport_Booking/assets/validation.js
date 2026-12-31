@@ -329,42 +329,6 @@ function checkExistingBooking() {
     });
 }
 
-
-// Booking search
-
-function initializeBookingSearch() {
-    $("bookingSearch").addEventListener("input", function () {
-        let search = this.value.trim();
-
-        if (search === "") {
-            $("searchResults").innerHTML = "";
-            return;
-        }
-
-        requestJSON("../Controller/search.php?search=" +
-            encodeURIComponent(search), function (data) {
-
-            let output = "";
-
-            data.forEach(function (booking) {
-                output += "<p>Booking No: " + booking.id +
-                    " | " + booking.transport_type +
-                    " | " + booking.from_city + " to " +
-                    booking.to_city +
-                    " | " + booking.travel_date + "</p>";
-            });
-
-            $("searchResults").innerHTML =
-                output || "No bookings found.";
-
-        }, function () {
-            $("searchResults").textContent =
-                "Could not search bookings.";
-        });
-    });
-}
-
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // Account page
@@ -397,11 +361,6 @@ document.addEventListener("DOMContentLoaded", function () {
         $("terms").addEventListener("change", checkTerms);
 
         $("payment").addEventListener("change", checkPayment);
-    }
-
-    // Booking search page
-    if ($("bookingSearch") && $("searchResults")) {
-        initializeBookingSearch();
     }
 
     
