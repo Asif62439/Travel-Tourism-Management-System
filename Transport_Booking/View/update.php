@@ -1,50 +1,83 @@
+
 <?php
 require_once __DIR__ . "/../auth.php";
-require_once __DIR__ . "/../Model/Booking.php";
 
-$id = $id ?? filter_var($_GET["id"] ?? 0, FILTER_VALIDATE_INT);
-if (!$id || $id <= 0) {
-    die("Invalid booking ID.");
-}
-$booking = $booking ?? getBookingForUser($id, $_SESSION["UserId"]);
-if (!$booking) {
-    die("Booking not found.");
-}
-
-$message = $message ?? "";
 require __DIR__ . "/header.php";
 ?>
 
-<h2>Update Booking</h2>
-<p class="error"><?= e($message) ?></p>
+<h2>Update My Profile</h2>
 
-<form action="../Controller/update.php?id=<?= e($id) ?>" method="post">
+<p class="error"><?= e($message ?? "") ?></p>
 
-    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+<form action="../Controller/update.php"
+    method="post" id="profileUpdateForm">
 
-    <label>Travel Date
-        <input type="date" name="travelDate" value="<?= e($booking["travel_date"]) ?>" required>           
-    </label>
+    <input type="hidden" name="csrf"
+        value="<?= e(csrfToken()) ?>">
 
-    <label>Number of Passengers
-        <input type="number" name="passengers" min="1" max="5"
-            value="<?= e($booking["passengers"]) ?>" required>
-    </label>
+    <fieldset>
+        <legend>Edit Account Information</legend>
 
-    <label>Passenger Name
-        <input type="text" name="fullName"  value="<?= e($booking["full_name"]) ?>" required>          
-    </label>
+        <div>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name"
+                value="<?= e($user["name"]) ?>" required>
+            <span class="error">
+                <?= e($errors["name"] ?? "") ?>
+            </span>
+        </div>
 
-    <label>Email
-        <input type="email" name="email" value="<?= e($booking["email"]) ?>" required>           
-    </label>
+        <br>
 
-    <label>Phone
-        <input type="text" name="phone"  value="<?= e($booking["phone"]) ?>" required>           
-    </label>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username"
+                value="<?= e($user["username"]) ?>" required>
+            <span class="error">
+                <?= e($errors["username"] ?? "") ?>
+            </span>
+        </div>
 
-    <button type="submit">Update Booking</button>
-    <a href="../View/dashboard.php">Cancel</a>
+        <br>
+
+        <div>
+            <label for="password">New Password:</label>
+            <input type="password" id="password" name="password"
+                placeholder="Leave blank to keep current password">
+            <span class="error">
+                <?= e($errors["password"] ?? "") ?>
+            </span>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email"
+                value="<?= e($user["email"]) ?>" required>
+            <span class="error">
+                <?= e($errors["email"] ?? "") ?>
+            </span>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" name="phone"
+                value="<?= e($user["phone"]) ?>" required>
+            <span class="error">
+                <?= e($errors["phone"] ?? "") ?>
+            </span>
+        </div>
+
+        <br>
+
+        <button type="submit">Update</button>
+
+        <a href="../View/dashboard.php">Cancel</a>
+
+    </fieldset>
 
 </form>
 
