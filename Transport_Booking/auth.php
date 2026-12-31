@@ -1,8 +1,7 @@
 <?php
-session_name("TravelGoTransportSession");
-$modulePath = dirname(dirname($_SERVER["SCRIPT_NAME"])) . "/";
+session_name("TravelGoSession");
 session_set_cookie_params([
-    "path" => $modulePath,
+    "path" => "/TravelGo/",
     "httponly" => true, "samesite" => "Lax"
 ]);
 session_start();
