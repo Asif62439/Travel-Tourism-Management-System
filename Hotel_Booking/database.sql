@@ -58,7 +58,7 @@ INSERT IGNORE INTO hotels (slug, name, city, description, facilities, image, add
 ('sundarban', 'Sundarban Gateway Hotel', 'Khulna', 'A convenient base for mangrove tours.', 'Free Wi-Fi, Tour desk, Parking', 'assets/images/sundarban.jpg', 1),
 ('hill-view', 'Hill View Resort', 'Bandarban', 'Hilltop rooms with wide valley views.', 'Parking, Garden restaurant, Tour desk', 'assets/images/hill-view.jpg', 1),
 ('lake-side', 'Lake Side Cottage', 'Rangamati', 'Peaceful cottages close to Kaptai Lake.', 'Free Wi-Fi, Boat hire, Breakfast included', 'assets/images/lake-side.jpg', 1),
-('padma-inn', 'Padma River Inn', 'Rajshahi', 'Comfortable rooms near the river bank.', 'Free Wi-Fi, Gym, Parking', 'assets/images/padma-inn.svg', 1);
+('padma-inn', 'Padma River Inn', 'Rajshahi', 'Comfortable rooms near the river bank.', 'Free Wi-Fi, Gym, Parking', 'assets/images/Grand-view.jpg', 1);
 
 -- Admin login and room types (safe to run more than once)
 USE travelgo;
@@ -85,3 +85,8 @@ SELECT m.username, a.password_hash, m.section FROM admins a,
  (SELECT 'transport' AS username, 'transport' AS section
   UNION SELECT 'member3', 'page3' UNION SELECT 'member4', 'page4') m
 WHERE a.username = 'admin';
+
+UPDATE hotels
+SET image = 'assets/images/Grand-view.jpg'
+WHERE slug = 'padma-inn'
+AND image = 'assets/images/padma-inn.svg';
