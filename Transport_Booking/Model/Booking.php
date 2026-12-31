@@ -4,7 +4,7 @@ require_once __DIR__ . "/Database.php";
 function addBooking($b) {
     global $conn;
     $stmt = $conn->prepare(
-        "INSERT INTO transport_bookings (user_id, transport_type, transport_class, from_city,
+        "INSERT INTO bookings (user_id, transport_type, transport_class, from_city,
         to_city, travel_date, passengers, full_name, email, phone,
         nationality, nid, payment, comment, photo)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -23,7 +23,7 @@ function addBooking($b) {
 function bookingExists($nid, $travelDate) {
     global $conn;
     $stmt = $conn->prepare(
-        "SELECT id FROM transport_bookings WHERE nid = ? AND travel_date = ?");
+        "SELECT id FROM bookings WHERE nid = ? AND travel_date = ?");
     if (!$stmt) { databaseError(); }
     $stmt->bind_param("ss", $nid, $travelDate);
     if (!$stmt->execute()) { databaseError(); }
@@ -36,7 +36,7 @@ function bookingExists($nid, $travelDate) {
 
 function getUserBookings($userId) {
     global $conn;
-    $stmt = $conn->prepare("SELECT * FROM transport_bookings WHERE user_id = ? ORDER BY id DESC");
+    $stmt = $conn->prepare("SELECT * FROM bookings WHERE user_id = ? ORDER BY id DESC");
     if (!$stmt) { databaseError(); }
     $stmt->bind_param("i", $userId);
     if (!$stmt->execute()) { databaseError(); }
@@ -51,7 +51,7 @@ function searchUserBookings($userId, $search) {
 
  $stmt = $conn->prepare(
         "SELECT id, transport_type, from_city, to_city, travel_date
-         FROM transport_bookings
+         FROM bookings
          WHERE user_id = ?
          AND (transport_type LIKE ? OR from_city LIKE ?
          OR to_city LIKE ? OR travel_date LIKE ?)
@@ -76,7 +76,7 @@ function getBookingForUser($id, $userId) {
     global $conn;
 
     $stmt = $conn->prepare(
-        "SELECT * FROM transport_bookings WHERE id = ? AND user_id = ?"
+        "SELECT * FROM bookings WHERE id = ? AND user_id = ?"
     );
 
  if (!$stmt) { databaseError(); }
@@ -100,7 +100,7 @@ function updateUserBooking($id, $userId, $travelDate, $passengers,
     global $conn;
 
     $stmt = $conn->prepare(
-        "UPDATE transport_bookings
+        "UPDATE bookings
          SET travel_date = ?, passengers = ?, full_name = ?,
              email = ?, phone = ?
          WHERE id = ? AND user_id = ?"
@@ -121,7 +121,7 @@ function deleteUserBooking($id, $userId) {
     global $conn;
 
     $stmt = $conn->prepare(
-        "DELETE FROM transport_bookings WHERE id = ? AND user_id = ?"
+        "DELETE FROM bookings WHERE id = ? AND user_id = ?"
     );
 
 if (!$stmt) { return false; }
