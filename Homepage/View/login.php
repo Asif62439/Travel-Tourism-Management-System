@@ -1,29 +1,28 @@
 <?php
-require __DIR__ . '/../config.php';
-$error = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $q = $db->prepare('SELECT id, name, password FROM travelgo_users WHERE email = ?');
-    $q->bind_param('s', $email);
-    $q->execute();
-    $user = $q->get_result()->fetch_assoc();
-    if ($user && password_verify($_POST['password'] ?? '', $user['password'])) {
-        session_regenerate_id(true);
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['name'] = $user['name'];
-        header('Location: ../index.php');
-        exit;
-    }
-    $error = 'Email or password is incorrect.';
-}
-require __DIR__ . '/head.php';
+require_once "../auth.php";
+$msg = $_SESSION["message"] ?? "";
+$loginError = $_SESSION["LoginError"] ?? "";
+$remembered = input($_COOKIE, "RememberedUsername");
+$username = $_SESSION["LoginUsername"] ?? $remembered;
+unset($_SESSION["message"], $_SESSION["LoginError"], $_SESSION["LoginUsername"]);
+require "header.php";
 ?>
+
     <h2>Login</h2>
-    <p class="error"><?= e($error) ?></p>
-    <form method="post">
-        <label>Email <input type="email" name="email" required></label>
-        <label>Password <input type="password" name="password" required></label>
-        <button class="button">Login</button>
+    <p><?= e($msg) ?></p>
+    <p class="error"><?= e($loginError) ?></p>
+    <form action="../Controller/login.php" method="post">
+        <input type="hidden" name="csrf" value="<?= csrf() ?>">
+        <label>Username:</label>
+        <input type="text" name="username" value="<?= e($username) ?>" required>
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        <div class="terms">
+            <input type="checkbox" id="remember" name="RememberUsername"
+                <?= $remembered !== "" ? "checked" : "" ?>>
+            <label for="remember">Remember username</label>
+        </div>
+        <button>Login</button>
     </form>
-    <p><a href="register.php">No account? Register</a></p>
-</main></body></html>
+</main>
+<?php require "footer.php"; ?>

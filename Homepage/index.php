@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/config.php'; ?>
+<?php require_once __DIR__ . "/auth.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,20 +90,23 @@
             <a class="logo" href="#home">TravelGo</a>
             <div class="menu">
                 <a href="#home">Home</a>
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <a href="View/profile.php">My Profile</a>
-                    <a class="button" href="View/logout.php">Logout</a>
-                <?php else: ?>
+                <?php if (isset($_SESSION["id"])) { ?>
+                    <a href="View/dashboard.php"><?= isAdmin() ? "Dashboard" : "My Profile" ?></a>
+                    <form action="Controller/logout.php" method="post" style="margin:0">
+                        <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
+                        <button class="button" style="border:0;cursor:pointer">Logout</button>
+                    </form>
+                <?php } else { ?>
                     <a href="View/login.php">Login</a>
                     <a class="button" href="View/register.php">Register</a>
-                <?php endif; ?>
+                <?php } ?>
             </div>
         </nav>
     </header>
 
     <main class="container" id="home">
         <section class="intro">
-            <h1>Welcome<?= isset($_SESSION['name']) ? ', ' . e($_SESSION['name']) : ' to TravelGo' ?></h1>
+            <h1>Welcome to TravelGo</h1>
             <p>Book your hotel, tour package and transport in one place.</p>
         </section>
 
