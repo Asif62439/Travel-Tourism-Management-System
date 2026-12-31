@@ -24,53 +24,90 @@ require __DIR__ . "/header.php";
 <p><?= e($message) ?></p>
 
 <h3>My Profile</h3>
-<p>Name: <?= e($user["name"]) ?></p>
-<p>Email: <?= e($user["email"]) ?></p>
-<p>Phone: <?= e($user["phone"]) ?></p>
 
-<h3>My Bookings</h3>
-
-<label for="bookingSearch">Search your bookings</label>
-<input type="text" id="bookingSearch" >
-
-<div id="searchResults" aria-live="polite"></div>
-
-<table border="1" cellpadding="6">
+<table class="profile-table">
     <tr>
-        <th>No</th>
-        <th>Transport</th>
-        <th>Class</th>
-        <th>From</th>
-        <th>To</th>
-        <th>Date</th>
-        <th>Passengers</th>
-        <th>Payment</th>
-        <th>Actions</th>
+        <th>Information</th>
+        <th>Details</th>
     </tr>
- <?php while ($row = $bookings->fetch_assoc()) { ?>
-        <tr>
-            <td><?= e($row["id"]) ?></td>
-            <td><?= e($row["transport_type"]) ?></td>
-            <td><?= e($row["transport_class"]) ?></td>
-            <td><?= e($row["from_city"]) ?></td>
-            <td><?= e($row["to_city"]) ?></td>
-            <td><?= e($row["travel_date"]) ?></td>
-            <td><?= e($row["passengers"]) ?></td>
-            <td><?= e($row["payment"]) ?></td>
-            <td>
-             <a href="../Controller/update.php?id=<?= e($row["id"]) ?>"> Edit</a>
-                <form action="../Controller/delete.php" method="post"
-                    onsubmit="return confirm('Are you sure you want to delete this booking?');">
-                    <input type="hidden" name="csrf"
-                        value="<?= e(csrfToken()) ?>">
-                    <input type="hidden" name="id"
-                        value="<?= e($row["id"]) ?>">
-                    <button type="submit">Delete</button>
-                </form>
-            </td>
-        </tr>
-<?php } ?>
+
+    <tr>
+        <td>Full Name</td>
+        <td><?= e($user["name"]) ?></td>
+    </tr>
+
+    <tr>
+        <td>Username</td>
+        <td><?= e($user["username"]) ?></td>
+    </tr>
+
+    <tr>
+        <td>Password</td>
+        <td>********</td>
+    </tr>
+
+    <tr>
+        <td>Email</td>
+        <td><?= e($user["email"]) ?></td>
+    </tr>
+
+    <tr>
+        <td>Phone Number</td>
+        <td><?= e($user["phone"]) ?></td>
+    </tr>
+
+    <tr>
+        <td>Actions</td>
+        <td>
+            <a href="../Controller/update.php">Edit Profile</a>
+
+            <form action="../Controller/delete.php" method="post"
+                onsubmit="return confirm('Are you sure you want to delete your account and all your bookings?');">
+
+                <input type="hidden" name="csrf"
+                    value="<?= e(csrfToken()) ?>">
+
+                <button type="submit">Delete Account</button>
+            </form>
+        </td>
+    </tr>
 </table>
+<h3>My Booking Information</h3>
+
+<div class="booking-list">
+
+<?php while ($row = $bookings->fetch_assoc()) { ?>
+
+    <div class="booking-item">
+
+        <h4>Booking No: <?= e($row["id"]) ?></h4>
+
+        <p><strong>Transport:</strong>
+            <?= e($row["transport_type"]) ?></p>
+
+        <p><strong>Class:</strong>
+            <?= e($row["transport_class"]) ?></p>
+
+        <p><strong>From:</strong>
+            <?= e($row["from_city"]) ?></p>
+
+        <p><strong>To:</strong>
+            <?= e($row["to_city"]) ?></p>
+
+        <p><strong>Travel Date:</strong>
+            <?= e($row["travel_date"]) ?></p>
+
+        <p><strong>Passengers:</strong>
+            <?= e($row["passengers"]) ?></p>
+
+        <p><strong>Payment:</strong>
+            <?= e($row["payment"]) ?></p>
+
+    </div>
+
+<?php } ?>
+
+</div>
 <p><a href="../View/transport.php">Book a trip</a></p>
 
 <?php require __DIR__ . "/footer.php"; ?>
