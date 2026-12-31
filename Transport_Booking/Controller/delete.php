@@ -1,26 +1,22 @@
-
 <?php
 require_once __DIR__ . "/../auth.php";
 requireLogin();
 postOnly();
 
-require_once __DIR__ . "/../Model/Booking.php";
+require_once __DIR__ . "/../Model/User.php";
 
-$id = filter_var($_POST["id"] ?? 0, FILTER_VALIDATE_INT);
+if (deleteUserAccount($_SESSION["UserId"])) {
 
-if (!$id || $id <= 0) {
-    die("Invalid booking ID.");
-}
+    $_SESSION = [];
+    session_destroy();
 
-if (!getBookingForUser($id, $_SESSION["UserId"])) {
-    die("Booking not found.");
-}
+    header("Location: ../View/login.php");
+    exit;
 
-if (deleteUserBooking($id, $_SESSION["UserId"])) {
-    $_SESSION["DashboardMessage"] = "Booking deleted.";
 } else {
-    $_SESSION["DashboardMessage"] = "Delete failed.";
-}
 
-header("Location: ../View/dashboard.php");
-exit;
+    $_SESSION["DashboardMessage"] = "Account deletion failed.";
+
+    header("Location: ../View/dashboard.php");
+    exit;
+}
