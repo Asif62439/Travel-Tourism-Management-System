@@ -1,0 +1,16 @@
+# Never commit uploaded identity documents, generated receipts or local data.
+/uploads/
+/private-uploads/
+/travel-app-uploads/
+/receipts/
+shoreline-booking-*.pdf
+/.env
+/.env.local
+*.log
+*.sql.bak
+*.sql.gz
+.DS_Store
+
+# Runtime destination photos are public, but not part of the source archive.
+/assets/images/uploads/*
+!/assets/images/uploads/.htaccess
